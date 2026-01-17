@@ -1,603 +1,69 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Math MCQ Test - Integrated</title>
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    
-    <style>
-        /* --- CODE A STYLES --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>5 Button Link Page</title>
 
-        .banner {
-            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
-                        url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80');
-            background-position: center;
-            background-size: cover;
-            width: 100%;
-            min-height: 350px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px 10px;
-            color: white;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            text-align: center;
-        }
+<style>
 
-        .content-box {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 242, 255, 0.2);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 800px;
-            padding: 25px 10px;
-        }
+/* ===== DESIGN ===== */
 
-        .banner h1 {
-            font-size: clamp(1.2rem, 5vw, 2.5rem);
-            color: #00f2ff;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
+body{
+    background:black;
+    text-align:center;
+    margin-top:80px;
+    font-family:Arial;
+}
 
-        .stats-grid {
-            display: flex;
-            flex-direction: row; 
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 20px;
-            flex-wrap: nowrap;
-        }
+h2{
+    color:white;
+}
 
-        .stat-item {
-            background: rgba(0, 242, 255, 0.08);
-            border: 1px solid rgba(0, 242, 255, 0.3);
-            padding: 8px 12px;
-            border-radius: 8px;
-            color: #b3fdff;
-            font-size: clamp(0.6rem, 2.2vw, 0.9rem);
-            flex: 0 1 auto;
-            min-width: fit-content;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            white-space: nowrap;
-        }
+.btn{
+    background:blue;
+    color:white;
+    padding:12px 25px;
+    margin:10px;
+    border-radius:8px;
+    font-size:16px;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+}
 
-        .stat-item i {
-            font-size: 0.9rem;
-            color: #00f2ff;
-        }
+.btn:hover{
+    background:cyan;
+    color:black;
+    box-shadow:0px 0px 10px cyan;
+}
 
-        .details-text {
-            font-size: clamp(0.75rem, 2.5vw, 1rem);
-            margin-bottom: 15px;
-            color: #cfd8dc;
-        }
+</style>
 
-        .rules {
-            font-size: clamp(0.65rem, 2.2vw, 0.85rem);
-            background: rgba(0, 242, 255, 0.1);
-            color: #00f2ff;
-            padding: 8px 15px;
-            border-radius: 50px;
-            font-weight: bold;
-            border: 1px dashed #00f2ff;
-            display: inline-block;
-        }
-
-        @media (max-width: 350px) {
-            .banner { min-height: 300px; }
-            .stats-grid { gap: 4px; }
-            .stat-item { padding: 6px 5px; }
-            .stat-item i { display: none; }
-        }
-
-        /* --- CODE B STYLES --- */
-        .quiz-pro-container {
-            --q-cyan: #00f2fe;
-            --q-blue: #46B4FE;
-            --q-bg: #050505;
-            --q-card: #121212;
-            --q-success: #2ecc71;
-            --q-danger: #e74c3c;
-            --q-glass: rgba(255, 255, 255, 0.05);
-            background-color: var(--q-bg);
-            color: white;
-            font-family: 'DM Sans', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        .quiz-pro-container .quiz-pro-section { padding: 40px 0; }
-        .quiz-pro-container .quiz-pro-card { background: var(--q-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        
-        .quiz-pro-container .quiz-pro-fixed-header {
-            position: relative; top: 0; z-index: 1000; background: rgba(5, 5, 5, 0.9);
-            padding: 15px 0; border-bottom: 1px solid var(--q-cyan); backdrop-filter: blur(10px);
-        }
-        .quiz-pro-container .quiz-pro-timer { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; padding: 8px 20px; border-radius: 5px; font-weight: 700; border: 1px solid #ff4d4d; display: inline-block; }
-
-        .quiz-pro-container .q-number-badge { background: var(--q-cyan); color: #000; padding: 2px 10px; border-radius: 4px; font-weight: bold; margin-right: 10px; }
-        .quiz-pro-container .quiz-pro-option { 
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); 
-            border-radius: 12px; padding: 15px 20px; margin-bottom: 12px; cursor: pointer; transition: 0.3s; 
-            display: flex; align-items: center; gap: 15px;
-        }
-        .quiz-pro-container .quiz-pro-option:hover { background: rgba(0, 242, 254, 0.05); border-color: var(--q-cyan); }
-        .quiz-pro-container .quiz-pro-option.selected { background: rgba(0, 242, 254, 0.15); border-color: var(--q-cyan); box-shadow: 0 0 15px rgba(0, 242, 254, 0.1); }
-        
-        .quiz-pro-container .sol-explanation { background: rgba(255, 255, 255, 0.02); border-left: 4px solid var(--q-cyan); padding: 15px; border-radius: 0 10px 10px 0; margin-top: 15px; overflow: hidden; }
-        .quiz-pro-container .sol-image-container { margin-top: 15px; text-align: center; background: white; padding: 10px; border-radius: 8px; max-width: 100%; }
-        
-        .quiz-pro-container .quick-solution img, 
-        .quiz-pro-container .sol-explanation img { 
-            max-width: 100%; 
-            height: auto; 
-            display: block; 
-            margin: 10px auto;
-            border-radius: 8px; 
-        }
-
-        .quiz-pro-container .sol-extra-text { color: var(--q-cyan); font-weight: bold; margin-bottom: 10px; display: block; }
-
-        .quiz-pro-container .ans-header { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; color: #d633ff; }
-        .quiz-pro-container .ans-header span { color: #2ecc71; }
-        .quiz-pro-container .expl-header { font-size: 1.2rem; font-weight: bold; color: #d633ff; margin-bottom: 10px; }
-
-        .quiz-pro-container .sticky-sidebar { 
-            position: sticky; 
-            top: 20px; 
-            max-height: calc(100vh - 40px); 
-            overflow-y: auto; 
-            padding-right: 5px;
-        }
-        .quiz-pro-container .sticky-sidebar::-webkit-scrollbar { width: 4px; }
-        .quiz-pro-container .sticky-sidebar::-webkit-scrollbar-thumb { background: var(--q-cyan); border-radius: 10px; }
-
-        .quiz-pro-container .quiz-pro-grid { 
-            display: grid; 
-            grid-template-columns: repeat(5, 1fr); 
-            gap: 8px; 
-            margin-top: 15px; 
-        }
-        .quiz-pro-container .quiz-pro-num { 
-            width: 100%; 
-            aspect-ratio: 1; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            background: rgba(255,255,255,0.05); 
-            border: 1px solid rgba(255,255,255,0.1); 
-            border-radius: 8px; 
-            cursor: pointer; 
-            color: #fff; 
-            text-decoration: none; 
-            font-weight: 500;
-            font-size: 0.9rem;
-        }
-        .quiz-pro-container .quiz-pro-num.answered { background: linear-gradient(135deg, var(--q-blue), var(--q-cyan)); color: #000; font-weight: 700; }
-
-        .quiz-pro-container #result-screen { display: none; animation: fadeIn 0.8s ease; max-width: 900px; margin: 0 auto; }
-        .quiz-pro-container .res-score-circle { 
-            width: 160px; height: 160px; border-radius: 50%; border: 4px solid #222; 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 30px; 
-            border-top-color: var(--q-cyan); box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
-        }
-
-        .quiz-pro-container .btn-submit-pro { width: 100%; background: linear-gradient(90deg, #46B4FE 100%, #00f2fe 100%); color: #000; border: none; padding: 12px; border-radius: 10px; font-weight: 900; margin-top: 20px; transition: 0.3s; }
-        .quiz-pro-container .btn-reset-pro { width: 100%; background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 10px; border-radius: 10px; font-weight: 700; margin-top: 10px; }
-        
-        /* DESKTOP VIEW: Buttons remain in one row */
-        .quiz-pro-container .btn-action-pro { 
-            background-color: var(--q-cyan); 
-            color: #000; 
-            border: none; 
-            padding: 7px 16px; 
-            border-radius: 6px; 
-            font-size: 0.85rem; 
-            margin-right: 10px; 
-            margin-top: 15px; 
-            cursor: pointer; 
-            font-weight: 700;
-        }
-
-        /* MOBILE/SMALL SCREEN VIEW: 2 buttons per row */
-        @media (max-width: 768px) {
-            .quiz-pro-container .btn-action-pro { 
-                flex: 1 1 calc(50% - 10px); 
-                margin-right: 5px;
-                margin-left: 5px;
-                font-size: 0.8rem;
-                padding: 7px 10px;
-            }
-            .quiz-pro-container .action-buttons-row {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                margin: 0 -5px;
-            }
-        }
-        
-        .quiz-pro-container .fifty-fifty-btn:disabled { opacity: 1 !important; background-color: var(--q-cyan) !important; color: #000 !important; cursor: default; }
-
-        .quiz-pro-container .quick-solution { display: none; background: rgba(0, 242, 254, 0.05); border-left: 4px solid var(--q-cyan); padding: 15px; margin-top: 10px; border-radius: 4px; overflow: hidden; }
-        .quiz-pro-container .submit-error-msg { color: #ff4d4d; font-size: 0.85rem; font-weight: bold; margin-top: 10px; display: none; text-align: center; }
-
-        .quiz-pro-container .question-text { font-size: 15px !important; }
-
-        .quiz-pro-container .action-buttons-row { display: flex; align-items: center; flex-wrap: wrap; }
-
-        .quiz-pro-container .nav-toggle-btn {
-            display: none; position: fixed; bottom: 25px; left: 25px; z-index: 2000;
-            width: 55px; height: 55px; background: #2c3e50; border: 2px solid var(--q-cyan);
-            border-radius: 50%; color: white; align-items: center; justify-content: center;
-            font-size: 24px; box-shadow: 0 5px 20px rgba(0,242,254,0.4); cursor: pointer;
-        }
-
-        @media (max-width: 991px) {
-            .quiz-pro-container .nav-toggle-btn { display: flex; }
-            .quiz-pro-container .sticky-sidebar {
-                position: fixed; bottom: 95px; left: 25px; width: 280px;
-                z-index: 1999; transform: scale(0.9) translateY(30px); opacity: 0; pointer-events: none;
-                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                max-height: 70vh;
-            }
-            .quiz-pro-container .sticky-sidebar.active { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
-        }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
 </head>
-<body class="quiz-pro-container">
+<body>
 
-    <section class="banner" id="top-banner-main">
-        <div class="content-box">
-            <h1>Class 12 Maths Test</h1>
-            
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <i class="fa-solid fa-file-pen"></i>
-                    <span>20 MCQs</span>
-                </div>
-                <div class="stat-item">
-                    <i class="fa-solid fa-heart"></i>
-                    <span>5 Lifelines</span>
-                </div>
-                <div class="stat-item">
-                    <i class="fa-solid fa-award"></i>
-                    <span>40 Marks</span>
-                </div>
-            </div>
+<h2>5 Buttons With Links</h2>
 
-            <p class="details-text">
-                Har sawaal <b>2 Number</b> ka hoga
-            </p>
-            
-            <div class="rules">
-                ⚡ 5 Questions Krna Compulsory Hai!
-            </div>
-        </div>
-    </section>
+<!-- ===== BUTTON LINKS ===== -->
 
-    <div id="quiz-notification" style="display:none; position:fixed; top:80px; left:50%; transform:translateX(-50%); background:#ff4d4d; color:white; padding:12px 25px; border-radius:8px; z-index:9999; font-weight:bold;"></div>
+<a href="complete mcq test.html" class="btn">Home</a>
 
-    <div class="nav-toggle-btn" onclick="toggleNav()" id="floating-icon">
-        <i class="bi bi-grid-3x3-gap"></i>
-    </div>
+<a href="complete all sun card.html" class="btn">Start Test</a>
 
-    <div class="quiz-pro-fixed-header">
-        <div class="container d-flex justify-content-between align-items-center">
-            <h5 class="m-0 text-white fw-bold">Inverse Trigonometric Functions - Solution Mode</h5>
-            <div class="quiz-pro-timer" id="timer">10:00</div>
-        </div>
-    </div>
+<a href="theory test one.html" class="btn">About</a>
 
-    <section class="quiz-pro-section">
-        <div class="container">
-            <div id="quiz-screen" class="row g-4">
-                <div class="col-lg-8">
-                    <div id="all-questions-list"></div>
-                    <div style="margin-top: 20px; text-align: center; padding-bottom: 20px;">
-                        <button class="btn-submit-pro" onclick="confirmSubmit('bottom')">SUBMIT FINAL TEST</button>
-                        <div id="submit-error-bottom" class="submit-error-msg">⚠️ Please attempt at least 5 questions!</div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="sticky-sidebar" id="nav-drawer">
-                        <div class="quiz-pro-card" style="padding: 20px;">
-                            <h6 class="mb-3 d-flex align-items-center" style="font-size: 0.95rem;"><i class="bi bi-grid-3x3-gap me-2 text-info"></i> Question Navigation</h6>
-                            <div id="test-start-msg" style="display:none; background:rgba(46,204,113,0.2); color:#2ecc71; border-radius:8px; padding:8px; font-size:0.85rem; text-align:center; margin-bottom:10px;">🚀 Test Started!</div>
-                            <div class="quiz-pro-grid" id="question-palette"></div>
-                            <div class="status-container mt-3" style="background:rgba(255,255,255,0.03); padding:12px; border-radius:10px;">
-                                <div class="d-flex justify-content-between mb-1">
-                                    <span class="text-secondary small">Answered</span> <span id="side-answered" class="text-info fw-bold small">0</span>
-                                </div>
-                                <div class="d-flex justify-content-between">
-                                    <span class="text-secondary small">Unanswered</span> <span id="side-left" class="text-muted fw-bold small">20</span>
-                                </div>
-                            </div>
-                            <button class="btn-submit-pro" onclick="confirmSubmit('side')">SUBMIT FINAL TEST</button>
-                            <div id="submit-error-side" class="submit-error-msg">⚠️ Please attempt at least 5 questions!</div>
-                            <button class="btn-reset-pro" onclick="resetTest()">RESET TEST</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<a href="theory test two .html" class="btn">Contact</a>
 
-            <div id="result-screen">
-                <div class="quiz-pro-card" style="border: 1px solid var(--q-blue);">
-                    <div class="text-center mb-5">
-                        <span class="badge bg-info mb-2 px-3">Test Completed</span>
-                        <h2 class="fw-bold text-white">Analysis Report</h2>
-                        <div class="res-score-circle">
-                            <h1 class="m-0 fw-bold text-info" id="res-score-val">0</h1>
-                            <small class="text-muted small" style="font-size:0.7rem;" id="res-score-total">Out of 40.0</small>
-                        </div>
-                    </div>
-                    
-                    <div class="row g-3 mb-5">
-                        <div class="col-6 col-md-3 text-center"><i class="bi bi-check-circle-fill text-success fs-3"></i><h4 id="res-correct">0</h4><p class="text-muted small">Correct (+2.0)</p></div>
-                        <div class="col-6 col-md-3 text-center"><i class="bi bi-x-circle-fill text-danger fs-3"></i><h4 id="res-wrong">0</h4><p class="text-muted small">Incorrect (-0.5)</p></div>
-                        <div class="col-6 col-md-3 text-center"><i class="bi bi-dash-circle-fill text-warning fs-3"></i><h4 id="res-skipped">0</h4><p class="text-muted small">Skipped</p></div>
-                        <div class="col-6 col-md-3 text-center"><i class="bi bi-lightning-fill text-info fs-3"></i><h4 id="res-accuracy">0%</h4><p class="text-muted small">Accuracy</p></div>
-                    </div>
+<a href="banner.html" class="btn">Result</a>
 
-                    <div class="row mb-5">
-                        <div class="col-md-6 mx-auto">
-                            <div class="p-3 rounded" style="background: rgba(255,255,255,0.05); border: 1px dashed var(--q-cyan);">
-                                <h6 class="text-center text-white border-bottom pb-2 mb-3">Marks Breakdown</h6>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-secondary">Positive Marks:</span>
-                                    <span class="text-success fw-bold" id="res-pos-marks">+0.0</span>
-                                </div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-secondary">Negative Penalty:</span>
-                                    <span class="text-danger fw-bold" id="res-neg-marks">-0.0</span>
-                                </div>
-                                <hr style="opacity: 0.1;">
-                                <div class="d-flex justify-content-between">
-                                    <span class="text-white fw-bold">Obtained / Maximum:</span>
-                                    <span class="text-info fw-bold" id="res-obtained-max">0.0 / 40.0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="d-flex align-items-center mb-4"><hr class="flex-grow-1 opacity-10"><h5 class="mx-3 fw-bold text-white">Solution Deep-Dive</h5><hr class="flex-grow-1 opacity-10"></div>
-                    <div id="solutions-area"></div>
-                    
-                    <div class="text-center mt-5">
-                        <button class="btn btn-outline-info rounded-pill px-5 py-2" onclick="clearResultsAndReload()">Try Again</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ===== OPTIONAL JAVASCRIPT ===== -->
 
 <script>
-const quizData = [
-    { q: "Evaluate: sin(1/2 cos⁻¹ 4/5)", options: ["1/√5", "2/√5", "1/√10", "2/√10"], correct: 2, solImage: "image/ans1.jpg" },
-    { q: "If cos⁻¹ x > sin⁻¹ x, then find the range of x:", options: ["[-1, 1/√2)", "[0, 1/√2)", "(1/√2, 1]", "[0, 1]"], correct: 0, solImage: "image/ans2.jpg" },
-    { q: "4 sin⁻¹ x + cos⁻¹ x = π, then x = ", options: ["-1/4", "1/4", "1/2", "√3/2"], correct: 2, solImage: "image/ans3.jpg" },
-    { q: "Principal value of tan⁻¹(-1) is:", options: ["π/4", "-π/4", "3π/4", "5π/4"], correct: 1, solImage: "image/ans4.jpg" },
-    { q: "Value of sin(sec⁻¹ x + cosec⁻¹ x) is:", options: ["1", "0", "-1", "π/2"], correct: 0, solImage: "image/ans5.jpg" },
-    { q: "The domain of cos⁻¹(2x - 1) is:", options: ["[0, 1]", "[-1, 1]", "[0, π]", "[-1, 0]"], correct: 0, solImage: "image/ans6.jpg" },
-    { q: "Find x if tan⁻¹(1/2) + tan⁻¹(1/3) = tan⁻¹(x):", options: ["1", "0", "1/5", "1/6"], correct: 0, solImage: "image/ans7.jpg" },
-    { q: "Simplified form of cos(sin⁻¹ x) is:", options: ["√(1-x²)", "1-x²", "1/√(1-x²)", "x"], correct: 0, solImage: "image/ans8.jpg" },
-    { q: "Value of tan⁻¹(√3) - sec⁻¹(-2) is:", options: ["π", "-π/3", "π/3", "2π/3"], correct: 1, solImage: "image/ans9.jpg" },
-    { q: "tan⁻¹(1) + cos⁻¹(-1/2) + sin⁻¹(-1/2) = ", options: ["3π/4", "π", "2π/3", "5π/4"], correct: 0, solImage: "image/ans10.jpg" },
-    { q: "If A is a square matrix such that A² = A, then (I + A)³ - 7A is equal to:", options: ["A", "I - A", "I", "3A"], correct: 2, solImage: "image/ans11.jpg" },
-    { q: "The value of a 3x3 determinant whose all entries are 1 is:", options: ["1", "3", "0", "9"], correct: 2, solImage: "image/ans12.jpg" },
-    { q: "If A is a 3x3 matrix and |A| = 4, then |2A| is:", options: ["8", "12", "32", "16"], correct: 2, solImage: "image/ans13.jpg" },
-    { q: "A square matrix A is invertible if and only if A is:", options: ["Null matrix", "Singular matrix", "Non-singular matrix", "Identity matrix"], correct: 2, solImage: "image/ans14.jpg" },
-    { q: "If A and B are symmetric matrices of the same order, then AB - BA is a:", options: ["Skew-symmetric matrix", "Symmetric matrix", "Zero matrix", "Identity matrix"], correct: 0, solImage: "image/ans15.jpg" },
-    { q: "The number of all possible matrices of order 3x3 with each entry 0 or 1 is:", options: ["27", "18", "81", "512"], correct: 3, solImage: "image/ans16.jpg" },
-    { q: "If the area of a triangle with vertices (2,-6), (5,4) and (k,4) is 35 sq units, then k is:", options: ["12", "-2", "12, -2", "10"], correct: 2, solImage: "image/ans17.jpg" },
-    { q: "If A = [aij] is a square matrix such that aij = 0 when i ≠ j and aij = k when i = j, then A is a:", options: ["Scalar matrix", "Diagonal matrix", "Unit matrix", "Skew-symmetric"], correct: 0, solImage: "image/ans18.jpg" },
-    { q: "If |x 2; 18 x| = |6 2; 18 6|, then x is equal to:", options: ["6", "±6", "-6", "0"], correct: 1, solImage: "image/ans19.jpg" },
-    { q: "For any square matrix A, A + A' is a:", options: ["Unit matrix", "Skew-symmetric matrix", "Symmetric matrix", "Diagonal matrix"], correct: 2, solImage: "image/ans20.jpg" }
-];
 
-let answers = new Array(quizData.length).fill(null);
-let timeLeft = 600;
-let timerInterval;
-let timerStarted = false;
-let lifelineCount = 5;
+// Example JS
+console.log("Page Loaded Successfully");
 
-function toggleNav() { document.getElementById('nav-drawer').classList.toggle('active'); }
-
-function startTimer() {
-    if (timerStarted) return;
-    timerStarted = true;
-    document.getElementById('test-start-msg').style.display = 'block';
-    setTimeout(() => { document.getElementById('test-start-msg').style.display = 'none'; }, 2000);
-    timerInterval = setInterval(() => {
-        timeLeft--;
-        let mins = Math.floor(timeLeft / 60);
-        let secs = timeLeft % 60;
-        document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-        if(timeLeft <= 0) { clearInterval(timerInterval); submitFinal(); }
-    }, 1000);
-}
-
-function initQuiz() {
-    const saved = localStorage.getItem('quiz_results');
-    if (saved) { 
-        answers = JSON.parse(saved); 
-        renderResults(); 
-        return; 
-    }
-    const list = document.getElementById('all-questions-list');
-    list.innerHTML = quizData.map((q, i) => `
-        <div class="quiz-pro-card" id="q-block-${i}">
-            <p class="question-text fw-bold mb-4"><span class="q-number-badge">${i+1}</span> ${q.q}</p>
-            <div id="options-for-${i}">${q.options.map((opt, oi) => `
-                <div class="quiz-pro-option" id="opt-${i}-${oi}" onclick="selectAnswer(${i}, ${oi})">
-                    <span class="fw-bold">${String.fromCharCode(65+oi)}.</span> ${opt}
-                </div>`).join('')}
-            </div>
-            <div class="action-buttons-container">
-                <div class="action-buttons-row">
-                    <button class="btn-action-pro" onclick="toggleSolution(${i})">View Solution</button>
-                    <button class="btn-action-pro" onclick="toggleWorkspace(${i})">Add Work Space</button>
-                    <button class="btn-action-pro fifty-fifty-btn" onclick="applyFifty(${i}, this)">50-50 Hint</button>
-                </div>
-                <textarea id="workspace-${i}" class="form-control mt-2" style="display:none; background:#1e1e1e; color:var(--q-cyan); border:1px solid #333; width: 100%;"></textarea>
-                <div id="sol-error-${i}" style="display:none; color:#ff4d4d; font-size:0.75rem; font-weight:bold; margin-top:5px;">⚠️ Attempt 5 questions first!</div>
-                <div id="lifeline-msg-${i}" style="display:none; color:#ff4d4d; font-size:0.85rem; font-weight:bold; margin-top:10px;"></div>
-            </div>
-            <div id="quick-sol-${i}" class="quick-solution">
-                <div class="ans-header">Answer : <span>Option ${String.fromCharCode(65+q.correct)}</span></div>
-                <div class="expl-header">Explaination / Solution:</div>
-                <div><img src="${q.solImage}" alt="Solution"></div>
-            </div>
-        </div>`).join('');
-    updatePalette();
-}
-
-function toggleWorkspace(index) {
-    const ws = document.getElementById(`workspace-${index}`);
-    ws.style.display = (ws.style.display === 'block' ? 'none' : 'block');
-}
-
-window.selectAnswer = (qi, oi) => {
-    if (!timerStarted) startTimer();
-    answers[qi] = oi;
-    const parent = document.getElementById(`options-for-${qi}`);
-    parent.querySelectorAll('.quiz-pro-option').forEach(el => el.classList.remove('selected'));
-    document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
-    updatePalette();
-};
-
-function updatePalette() {
-    const palette = document.getElementById('question-palette');
-    palette.innerHTML = quizData.map((_, i) => `
-        <a href="#q-block-${i}" onclick="if(window.innerWidth<=991)toggleNav()" class="quiz-pro-num ${answers[i] !== null ? 'answered' : ''}">${i+1}</a>`).join('');
-    document.getElementById('side-answered').innerText = answers.filter(a => a !== null).length;
-    document.getElementById('side-left').innerText = quizData.length - answers.filter(a => a !== null).length;
-}
-
-function applyFifty(index, btn) {
-    const msgBox = document.getElementById(`lifeline-msg-${index}`);
-    if (lifelineCount <= 0) {
-        msgBox.innerText = "⚠️ Your 5 lifeline is Over!";
-        msgBox.style.display = 'block';
-        setTimeout(() => msgBox.style.display = 'none', 3000);
-        return;
-    }
-    if (btn.hasAttribute('used-on-this')) return;
-    lifelineCount--;
-    const correct = quizData[index].correct;
-    const opts = document.getElementById(`options-for-${index}`).querySelectorAll('.quiz-pro-option');
-    let hidden = 0;
-    opts.forEach((opt, i) => { if(i !== correct && hidden < 2) { opt.style.opacity = '0.3'; opt.style.pointerEvents = 'none'; hidden++; } });
-    btn.setAttribute('used-on-this', 'true');
-    btn.disabled = true;
-    msgBox.style.color = (lifelineCount > 0) ? "#2ecc71" : "#e67e22";
-    msgBox.innerText = (lifelineCount > 0) ? `✅ Lifeline Applied! ${lifelineCount} Lifelines left.` : "⚠️ Lifeline Applied! Your 5 lifelines are now over.";
-    msgBox.style.display = 'block';
-    setTimeout(() => msgBox.style.display = 'none', 3000);
-}
-
-function toggleSolution(index) {
-    if (answers.filter(a => a !== null).length < 5) {
-        const err = document.getElementById(`sol-error-${index}`);
-        err.style.display = 'block'; setTimeout(() => err.style.display = 'none', 3000);
-        return;
-    }
-    const sol = document.getElementById(`quick-sol-${index}`);
-    sol.style.display = (sol.style.display === 'block') ? 'none' : 'block';
-}
-
-function confirmSubmit(source) {
-    if (answers.filter(a => a !== null).length < 5) {
-        const errorId = (source === 'side') ? 'submit-error-side' : 'submit-error-bottom';
-        const errorEl = document.getElementById(errorId);
-        errorEl.style.display = 'block';
-        setTimeout(() => { errorEl.style.display = 'none'; }, 3000);
-        return;
-    }
-    submitFinal();
-}
-
-function resetTest() { localStorage.removeItem('quiz_results'); location.reload(); }
-function clearResultsAndReload() { resetTest(); }
-
-function submitFinal() {
-    clearInterval(timerInterval);
-    localStorage.setItem('quiz_results', JSON.stringify(answers));
-    renderResults();
-}
-
-function renderResults() {
-    document.querySelector('.quiz-pro-fixed-header').style.display = 'none';
-    document.getElementById('quiz-screen').style.display = 'none';
-    document.getElementById('floating-icon').style.display = 'none';
-    document.getElementById('top-banner-main').style.display = 'none'; // Added logic to hide banner on result
-    
-    document.getElementById('result-screen').style.display = 'block';
-    let correct = 0, wrong = 0, skipped = 0;
-    const solutionsArea = document.getElementById('solutions-area');
-    solutionsArea.innerHTML = quizData.map((q, i) => {
-        let status = "Skipped", badgeClass = "bg-warning";
-        if(answers[i] === null) skipped++;
-        else if(answers[i] === q.correct) { correct++; status = "Correct"; badgeClass = "bg-success"; }
-        else { wrong++; status = "Incorrect"; badgeClass = "bg-danger"; }
-
-        const optionsHtml = q.options.map((opt, oi) => {
-            let optClass = "", icon = "";
-            if (oi === q.correct) { optClass = "border-success bg-success bg-opacity-10"; icon = '<i class="bi bi-check-lg text-success me-2"></i>'; }
-            else if (answers[i] === oi && oi !== q.correct) { optClass = "border-danger bg-danger bg-opacity-10"; icon = '<i class="bi bi-x-lg text-danger me-2"></i>'; }
-            return `<div class="p-2 mb-2 border rounded ${optClass}" style="font-size: 0.9rem;">${icon} <strong>${String.fromCharCode(65+oi)}.</strong> ${opt}</div>`;
-        }).join('');
-
-        return `
-            <div class="solution-item mb-5 p-3 border-bottom border-secondary">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="text-info fw-bold">Question ${i+1}</span>
-                    <span class="badge ${badgeClass}">${status}</span>
-                </div>
-                <h6 class="text-white mb-4 fw-bold" style="font-size: 15px;">${q.q}</h6>
-                <div class="options-analysis mb-4">${optionsHtml}</div>
-                <div class="sol-explanation">
-                    <div class="ans-header">Answer : <span>Option ${String.fromCharCode(65+q.correct)}</span></div>
-                    <div class="expl-header">Explaination / Solution:</div>
-                    <div><img src="${q.solImage}" alt="Solution Image"></div>
-                </div>
-            </div>`;
-    }).join('');
-
-    const maxMarks = (quizData.length * 2).toFixed(1);
-    const posMarks = correct * 2.0;
-    const negPenalty = wrong * 0.5;
-    const finalScore = (posMarks - negPenalty).toFixed(1);
-
-    document.getElementById('res-correct').innerText = correct;
-    document.getElementById('res-wrong').innerText = wrong;
-    document.getElementById('res-skipped').innerText = skipped;
-    document.getElementById('res-score-val').innerText = finalScore;
-    document.getElementById('res-score-total').innerText = `Out of ${maxMarks}`;
-    document.getElementById('res-pos-marks').innerText = `+${posMarks.toFixed(1)}`;
-    document.getElementById('res-neg-marks').innerText = `-${negPenalty.toFixed(1)}`;
-    document.getElementById('res-obtained-max').innerText = `${finalScore} / ${maxMarks}`;
-    document.getElementById('res-accuracy').innerText = Math.round((correct / quizData.length) * 100) + "%";
-    window.scrollTo(0,0);
-}
-
-initQuiz();
 </script>
+
 </body>
 </html>

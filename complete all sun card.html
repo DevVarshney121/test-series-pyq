@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tech - Class 12 MCQ Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --dark-bg: #0a0a0a;
+            --black-bg: #000000;
+            --card-bg: #111;
+            --wa-green: #25D366; 
+            --btn-blue: #0d47a1; 
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- BANNER SECTION --- */
+        .hero-section {
+            min-height: 70vh; 
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+            background-color: #0b0d10;
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .sub-text { color: #6c757d; font-size: 1.1rem; margin-bottom: 10px; }
+
+        .main-title-hero {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: white;
+        }
+
+        .typing-text { color: #fff; }
+        
+        .cursor {
+            border-right: 3px solid var(--neon-blue);
+            animation: blink 0.7s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .hero-description {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 25px 0 40px 0;
+        }
+
+        .action-container { display: flex; gap: 40px; align-items: center; }
+
+        .custom-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .custom-link i { font-size: 1.2rem; color: var(--neon-blue); }
+
+        .custom-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--neon-blue);
+            transition: 0.3s;
+        }
+
+        .custom-link:hover::after { width: 100%; }
+        .custom-link:hover { color: var(--neon-blue); }
+
+        .carousel-item img {
+            height: 380px; 
+            object-fit: cover;
+            border-radius: 24px;
+            filter: brightness(0.8);
+            border: 1px solid #333;
+        }
+
+        /* --- STREAM SELECTION --- */
+        .stream-selection-section {
+            padding: 40px 0;
+            background-color: var(--dark-bg);
+            text-align: center;
+        }
+
+        .stream-btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px; 
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 10px;
+        }
+
+        .stream-btn-container::-webkit-scrollbar { display: none; }
+
+        .stream-btn {
+            background: #161b22;
+            color: #fff;
+            border: 1px solid #30363d;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 12px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            white-space: nowrap;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            flex: 0 1 auto;
+        }
+
+        .stream-btn:hover {
+            color: var(--neon-blue);
+            border-color: var(--neon-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
+        }
+
+        .stream-btn.active {
+            border-color: var(--neon-blue);
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--neon-blue);
+        }
+
+        /* --- SUBJECT SECTION --- */
+        .subject-section { padding: 60px 0; background-color: #050505; }
+        
+        .section-heading { margin-bottom: 40px; border-left: 4px solid var(--neon-blue); padding-left: 20px; }
+
+        .accordion-item {
+            background-color: var(--card-bg) !important;
+            border: 1px solid #222 !important;
+            margin-bottom: 10px;
+            border-radius: 8px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background-color: var(--card-bg) !important;
+            color: white !important;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 20px;
+            box-shadow: none !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--neon-blue) !important;
+            border-bottom: 1px solid #333;
+        }
+
+        .accordion-button::after { filter: invert(1) hue-rotate(180deg) brightness(1.5); }
+        .accordion-body { padding: 0; }
+
+        /* --- CHAPTER LIST --- */
+        .chapter-list { list-style: none; padding: 0; margin: 0; }
+
+        .chapter-item {
+            padding: 15px 25px;
+            border-bottom: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: 0.3s;
+            cursor: pointer;
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .chapter-title-box { display: flex; align-items: center; width: 100%; transition: 0.3s; }
+        .chapter-number { color: var(--neon-blue); margin-right: 15px; font-weight: bold; }
+
+        /* --- SUB-DROPDOWN --- */
+        .test-options {
+            width: 100%;
+            padding: 10px 0 10px 40px;
+            display: none; 
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .test-link {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .test-link:hover { color: var(--neon-blue); text-shadow: 0 0 5px var(--neon-blue); }
+
+        /* --- CLEAN BLACK FAQ SECTION --- */
+        .basic-faq-section {
+            padding: 80px 0;
+            background-color: var(--black-bg);
+            border-top: 1px solid #222;
+        }
+
+        .faq-heading-basic {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        .faq-heading-basic span {
+            color: var(--neon-blue);
+        }
+
+        .visual-box-basic {
+            height: 350px;
+            background: #080808;
+            border: 1px solid #1a1a1a;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .visual-box-basic i {
+            font-size: 5rem;
+            color: var(--neon-blue);
+            opacity: 0.8;
+            animation: pulseSimple 3s infinite ease-in-out;
+        }
+
+        @keyframes pulseSimple {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .faq-list-basic .accordion-item {
+            background-color: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid #222 !important;
+            border-radius: 0 !important;
+            margin-bottom: 0;
+        }
+
+        .faq-btn-basic {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ddd;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .faq-btn-basic:not(.collapsed) {
+            color: var(--neon-blue);
+        }
+
+        .icon-toggle-basic {
+            font-size: 1rem;
+            width: 30px;
+            height: 30px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+        }
+
+        .faq-btn-basic:not(.collapsed) .icon-toggle-basic {
+            border-color: var(--neon-blue);
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .faq-btn-basic .fa-minus { display: none; }
+        .faq-btn-basic:not(.collapsed) .fa-plus { display: none; }
+        .faq-btn-basic:not(.collapsed) .fa-minus { display: block; }
+
+        .faq-content-basic {
+            padding: 0 0 20px 0;
+            color: #777;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- NEWSLETTER WHATSAPP SECTION --- */
+        .newsletter-section {
+            background-color: #050505;
+            padding: 80px 0;
+            border-top: 1px solid #111;
+        }
+
+        .news-sub-text {
+            color: #3b4252; 
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 0;
+        }
+
+        .news-input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+        }
+
+        .news-input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .news-input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 18px 25px 18px 50px;
+            color: #666; /* Grayish text for disabled state */
+            font-size: 1.1rem;
+            outline: none;
+            cursor: not-allowed;
+        }
+
+        .news-input-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--wa-green);
+            font-size: 1.3rem;
+        }
+
+        .news-btn {
+            background-color: var(--btn-blue);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .news-btn:hover {
+            background-color: #0b3d8d;
+            transform: scale(1.02);
+        }
+
+        /* --- NEW INFO SECTION (FROM IMAGES) --- */
+        .info-content-section {
+            padding: 80px 0;
+            background-color: var(--black-bg);
+            border-top: 1px solid #111;
+        }
+
+        .info-box h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .info-box p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .news-title { font-size: 2.5rem; margin-bottom: 30px; }
+            .news-input-group { flex-direction: column; align-items: stretch; }
+            .news-btn { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            /* Fix for Stream Selection Buttons */
+            .stream-btn-container {
+                flex-wrap: wrap;
+                overflow-x: visible;
+                gap: 10px;
+            }
+            .stream-btn {
+                flex: 1 1 100%; /* Each button takes full width on mobile */
+                width: 100%;
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+            .hero-section { min-height: auto; }
+            .faq-heading-basic { font-size: 2rem; }
+            .visual-box-basic { height: 200px; margin-bottom: 30px; }
+            .faq-btn-basic { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="sub-text">We Are Gathered</div>
+                    <h1 class="main-title-hero">For Your <br><span class="typing-text" id="typewriter"></span><span class="cursor"></span></h1>
+                    <p class="hero-description">Explore our comprehensive MCQ portal for Class 12 students.</p>
+                    <div class="action-container">
+                        <a href="#subjectAccordion" class="custom-link"><i class="fa-solid fa-circle-play"></i> Start Learning</a>
+                        <a href="#" class="custom-link"><i class="fa-solid fa-envelope-open-text"></i> Get in Touch</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div id="bannerSlider" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                        <div class="carousel-inner shadow-lg">
+                            <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" class="d-block w-100"></div>
+                            <div class="carousel-item"><img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" class="d-block w-100"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stream-selection-section">
+        <div class="container">
+            <div class="stream-btn-container">
+                <button class="stream-btn active" onclick="showStream('science', this)"><i class="fa-solid fa-atom me-2"></i> Science</button>
+                <button class="stream-btn" onclick="showStream('commerce', this)"><i class="fa-solid fa-coins me-2"></i> Commerce</button>
+                <button class="stream-btn" onclick="showStream('arts', this)"><i class="fa-solid fa-palette me-2"></i> Arts</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="subject-section">
+        <div class="container">
+            <div class="section-heading" id="courseHeading">
+                <h2 class="fw-bold">Stream <span style="color:var(--neon-blue)">Science</span></h2>
+                <p class="text-secondary">Science subjects and their chapters</p>
+            </div>
+
+            <div class="accordion stream-content" id="scienceAccordion"></div>
+            <div class="accordion stream-content" id="commerceAccordion" style="display: none;"></div>
+            <div class="accordion stream-content" id="artsAccordion" style="display: none;"></div>
+
+        </div>
+    </section>
+
+    <section class="basic-faq-section">
+        <div class="container">
+            <h2 class="faq-heading-basic">Common <span>Queries</span></h2>
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <div class="visual-box-basic">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="accordion faq-list-basic" id="faqAccordionBasic">
+                        
+                        <div class="accordion-item">
+                            <button class="faq-btn-basic collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bq1">
+                                How much does a static website cost?
+                                <div class="icon-toggle-basic">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </button>
+                            <div id="bq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordionBasic">
+                                <div class="faq-content-basic">
+                                    Our static website solutions are cost-effective and built for high performance. Pricing depends on your specific needs and features.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="faq-btn-basic collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bq2">
+                                How to choose a best web template?
+                                <div class="icon-toggle-basic">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </button>
+                            <div id="bq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordionBasic">
+                                <div class="faq-content-basic">
+                                    Select a template that is mobile-friendly and matches your brand's core message. User experience is the key.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="faq-btn-basic collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bq3">
+                                How to download a template?
+                                <div class="icon-toggle-basic">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </button>
+                            <div id="bq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordionBasic">
+                                <div class="faq-content-basic">
+                                    Once verified, you can access all template files directly from your personal dashboard.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="faq-btn-basic collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bq4">
+                                Why should i choose a free website?
+                                <div class="icon-toggle-basic">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </button>
+                            <div id="bq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordionBasic">
+                                <div class="faq-content-basic">
+                                    Free websites are ideal for prototyping and initial learning before scaling up to a professional domain.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-content-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="info-box">
+                        <h3>CBSE Class 12 MCQ Questions</h3>
+                        <p>Keeping in mind the competitive exam's format, CBSE has started asking Objective questions to the Class 12 students in their annual examinations. In order to be comfortable with MCQs types of questions students must practise CBSE Class 12 MCQ Questions. The Selfstudys subject matter experts have prepared the Class 12 MCQ Questions for Maths, Science, English and more. If you want to score high marks in Class 12 tests and exams then do these online MCQ Questions designed as per latest syllabus of CBSE Class 12.</p>
+                        
+                        <h3>Online Class 12 MCQ Questions for Free of Cost</h3>
+                        <p>For the ease of students, we have prepared the Class 12 MCQ Questions in online format. Whether you have a Smartphone or PC, you can attempt these online Class 12 MCQ Questions for free of cost.</p>
+                        <p>A great advantage of having access to the online study resources is that you are not bound to the time and can do your study anytime you want. In addition to that, the online MCQ Questions of class 12 gives you an experience of the exam hall as there is a live timer which tells you to finish your online test on time.</p>
+
+                        <h3>MCQ Questions for Class 12 with Answers</h3>
+                        <p>The subject matter experts of Selfstudys have solved each and every single MCQ question of class 12. With the help of CBSE Class 12 MCQ Question's answer students can easily understand how the objective questions should be answered and more.</p>
+                        <p>Not only this, but the answers of class 12 MCQ help students understand from which topics the objective questions can be prepared.</p>
+
+                        <h3>Online Class 12 MCQ Questions for Free of Cost</h3>
+                        <p>For the ease of students, we have prepared the Class 12 MCQ Questions in online format. Whether you have a Smartphone or PC, you can attempt these online Class 12 MCQ Questions for free of cost.</p>
+                        <p>A great advantage of having access to the online study resources is that you are not bound to the time and can do your study anytime you want. In addition to that, the online MCQ Questions of class 12 gives you an experience of the exam hall as there is a live timer which tells you to finish your online test on time.</p>
+
+                        <h3>CBSE Class 12 MCQ Questions</h3>
+                        <p>Keeping in mind the competitive exam's format, CBSE has started asking Objective questions to the Class 12 students in their annual examinations. In order to be comfortable with MCQs types of questions students must practise CBSE Class 12 MCQ Questions. The Selfstudys subject matter experts have prepared the Class 12 MCQ Questions for Maths, Science, English and more. If you want to score high marks in Class 12 tests and exams then do these online MCQ Questions designed as per latest syllabus of CBSE Class 12.</p>
+                         
+                        <h3>MCQ Questions for Class 12 with Answers</h3>
+                        <p>The subject matter experts of Selfstudys have solved each and every single MCQ question of class 12. With the help of CBSE Class 12 MCQ Question's answer students can easily understand how the objective questions should be answered and more.</p>
+                        <p>Not only this, but the answers of class 12 MCQ help students understand from which topics the objective questions can be prepared.</p>
+
+                        <h3>Online Class 12 MCQ Questions for Free of Cost</h3>
+                        <p>For the ease of students, we have prepared the Class 12 MCQ Questions in online format. Whether you have a Smartphone or PC, you can attempt these online Class 12 MCQ Questions for free of cost.</p>
+                        <p>A great advantage of having access to the online study resources is that you are not bound to the time and can do your study anytime you want. In addition to that, the online MCQ Questions of class 12 gives you an experience of the exam hall as there is a live timer which tells you to finish your online test on time.</p>
+
+                        <h3>Online Class 12 MCQ Questions for Free of Cost</h3>
+                        <p>For the ease of students, we have prepared the Class 12 MCQ Questions in online format. Whether you have a Smartphone or PC, you can attempt these online Class 12 MCQ Questions for free of cost.</p>
+                        <p>A great advantage of having access to the online study resources is that you are not bound to the time and can do your study anytime you want. In addition to that, the online MCQ Questions of class 12 gives you an experience of the exam hall as there is a live timer which tells you to finish your online test on time.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="news-sub-text">Stay Update!</p>
+                    <h2 class="news-title">Join our<br>WhatsApp Group</h2>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="news-input-group">
+                        <div class="news-input-wrapper">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <input type="text" class="news-input" value="Join our WhatsApp Group" disabled>
+                        </div>
+                        <button class="news-btn" onclick="openWhatsApp()">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // WhatsApp Redirect Function
+        function openWhatsApp() {
+            // Your WhatsApp Number
+            const myNumber = "8006234586"; 
+            const message = encodeURIComponent("Hello! I want to join the WhatsApp group for Class 12 MCQ updates.");
+            window.open(`https://wa.me/${myNumber}?text=${message}`, '_blank');
+        }
+
+        const scienceData = [
+            { name: "Mathematics", chapters: ["Relations and Functions", "Inverse Trigonometric Functions", "Matrices", "Determinants", "Continuity and Differentiability", "Applications of Derivatives", "Integrals", "Applications of Integrals", "Differential Equations", "Vectors", "Three Dimensional Geometry", "Linear Programming", "Probability"] },
+            { name: "Physics", chapters: ["Electric Charges and Fields", "Electrostatic Potential and Capacitance", "Current Electricity", "Moving Charges and Magnetism", "Magnetism and Matter", "Electromagnetic Induction", "Alternating Current", "Electromagnetic Waves", "Ray Optics and Optical Instruments", "Wave Optics", "Dual Nature of Radiation and Matter", "Atoms", "Nuclei", "Semiconductor Electronics", "Communication Systems"] },
+            { name: "Chemistry", chapters: ["Solutions", "Electrochemistry", "Chemical Kinetics", "d and f Block Elements", "Coordination Compounds", "Haloalkanes and Haloarenes", "Alcohols Phenols and Ethers", "Aldehydes Ketones and Carboxylic Acids", "Amines", "Biomolecules", "Polymers", "Chemistry in Everyday Life", "Surface Chemistry", "The Solid State", "General Principles and Processes of Isolation of Elements", "P Block Elements"] },
+            { name: "Biology", chapters: ["Sexual Reproduction in Flowering Plants", "Human Reproduction", "Reproductive Health", "Principles of Inheritance and Variation", "Molecular Basis of Inheritance", "Evolution", "Human Health and Disease", "Microbes in Human Welfare", "Biotechnology Principles and Processes", "Biotechnology and Its Applications", "Organisms and Populations", "Ecosystem", "Biodiversity and Conservation", "Environmental Issues"] },
+            { name: "English", chapters: ["The Last Lesson", "Lost Spring", "Deep Water", "The Rattrap", "Indigo", "Poets and Pancakes", "The Interview", "Going Places", "My Mother at Sixty-Six", "Keeping Quiet", "A Thing of Beauty", "A Roadside Stand", "Aunt Jennifer’s Tigers", "The Third Level", "The Tiger King", "Journey to the End of the Earth", "The Enemy", "On the Face of It", "Memories of Childhood"] }
+        ];
+
+        const commerceData = [
+            { name: "Accountancy", chapters: ["Accounting for Partnership Firms Fundamentals", "Goodwill Nature and Valuation", "Change in Profit Sharing Ratio", "Admission of a Partner", "Retirement and Death of a Partner", "Dissolution of Partnership Firm", "Accounting for Share Capital", "Issue and Redemption of Debentures", "Financial Statements of a Company", "Analysis of Financial Statements", "Accounting Ratios", "Cash Flow Statement"] },
+            { name: "Business Studies", chapters: ["Nature and Significance of Management", "Principles of Management", "Business Environment", "Planning", "Organising", "Staffing", "Directing", "Controlling", "Financial Management", "Financial Markets", "Marketing Management", "Consumer Protection", "Entrepreneurship Development"] },
+            { name: "Economics", chapters: ["Introduction to Macroeconomics", "National Income Accounting", "Money and Banking", "Determination of Income and Employment", "Government Budget and the Economy", "Balance of Payments", "Indian Economy on the Eve of Independence", "Indian Economy 1950-1990", "Liberalisation Privatisation and Globalisation", "Human Capital Formation in India", "Rural Development", "Employment Growth Informalisation and Related Issues", "Infrastructure", "Environment and Sustainable Development", "Comparative Development Experiences of India and its Neighbours"] },
+            { name: "English", chapters: ["The Last Lesson", "Lost Spring", "Deep Water", "The Rattrap", "Indigo", "Poets and Pancakes", "The Interview", "Going Places", "My Mother at Sixty-Six", "Keeping Quiet", "A Thing of Beauty", "A Roadside Stand", "Aunt Jennifer’s Tigers", "The Third Level", "The Tiger King", "Journey to the End of the Earth", "The Enemy", "On the Face of It", "Memories of Childhood"] },
+            { name: "Mathematics", chapters: ["Relations and Functions", "Inverse Trigonometric Functions", "Matrices", "Determinants", "Continuity and Differentiability", "Applications of Derivatives", "Integrals", "Applications of Integrals", "Differential Equations", "Vectors", "Three Dimensional Geometry", "Linear Programming", "Probability"] }
+        ];
+
+        const artsData = [
+            { name: "Economics", chapters: ["Introduction to Macroeconomics", "National Income Accounting", "Money and Banking", "Determination of Income and Employment", "Government Budget and the Economy", "Balance of Payments", "Indian Economy on the Eve of Independence", "Indian Economy 1950-1990", "Liberalisation Privatisation and Globalisation", "Human Capital Formation in India", "Rural Development", "Employment Growth Informalisation and Related Issues", "Infrastructure", "Environment and Sustainable Development", "Comparative Development Experiences of India and its Neighbours"] },
+            { name: "English", chapters: ["The Last Lesson", "Lost Spring", "Deep Water", "The Rattrap", "Indigo", "Poets and Pancakes", "The Interview", "Going Places", "My Mother at Sixty-Six", "Keeping Quiet", "A Thing of Beauty", "A Roadside Stand", "Aunt Jennifer’s Tigers", "The Third Level", "The Tiger King", "Journey to the End of the Earth", "The Enemy", "On the Face of It", "Memories of Childhood"] },
+            { name: "History", chapters: ["Bricks Beads and Bones", "Kings Farmers and Towns", "Kinship Caste and Class", "Thinkers Beliefs and Buildings", "Through the Eyes of Travellers", "Bhakti Sufi Traditions", "An Imperial Capital Vijayanagara", "Peasants Zamindars and the State", "Kings and Chronicles", "Colonialism and the Countryside", "Rebels and the Raj", "Colonial Cities", "Mahatma Gandhi and the Nationalist Movement", "Understanding Partition", "Framing the Constitution"] },
+            { name: "Geography", chapters: ["Human Geography Nature and Scope", "The World Population Distribution Density and Growth", "Population Composition", "Human Development", "Primary Activities", "Secondary Activities", "Tertiary and Quaternary Activities", "Transport and Communication", "International Trade", "Human Settlements", "Population Distribution Density Growth and Composition India", "Migration Types Causes and Consequences", "Human Development India", "Human Settlements India", "Land Resources and Agriculture", "Water Resources", "Mineral and Energy Resources", "Planning and Sustainable Development in Indian Context", "Transport and Communication India", "International Trade India", "Geographical Perspective on Selected Issues and Problems"] },
+            { name: "Political Science", chapters: ["The Cold War Era", "The End of Bipolarity", "US Hegemony in World Politics", "Alternative Centres of Power", "Contemporary South Asia", "International Organisations", "Security in the Contemporary World", "Environment and Natural Resources", "Globalisation", "Challenges of Nation Building", "Era of One Party Dominance", "Politics of Planned Development", "India’s External Relations", "Challenges to the Congress System", "Crisis of the Democratic Order", "Rise of Popular Movements", "Regional Aspirations", "Recent Developments in Indian Politics"] }
+        ];
+
+        function renderAccordion(targetId, data) {
+            const container = document.getElementById(targetId);
+            let html = "";
+            data.forEach((subj, idx) => {
+                const subId = targetId + idx;
+                html += `
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse${subId}">${idx + 1}. ${subj.name}</button>
+                    </h2>
+                    <div id="collapse${subId}" class="accordion-collapse collapse" data-bs-parent="#${targetId}">
+                        <div class="accordion-body">
+                            <div class="chapter-list">
+                                ${subj.chapters.map((ch, cidx) => `
+                                    <div class="chapter-item" onclick="toggleSubDropdown(this)">
+                                        <div class="chapter-title-box"><span class="chapter-number">${cidx + 1}.</span> ${ch} <i class="fa-solid fa-chevron-down ms-auto"></i></div>
+                                        <div class="test-options"><a href="#" class="test-link">Test One</a><a href="#" class="test-link">Test Two</a></div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.test-options').forEach(opt => { opt.style.display = "none"; opt.style.opacity = "0"; });
+            document.querySelectorAll('.fa-chevron-down').forEach(icon => icon.style.transform = "rotate(0deg)");
+            document.querySelectorAll('.chapter-title-box').forEach(title => { title.style.color = "#aaa"; title.style.paddingLeft = "0"; });
+        }
+
+        function showStream(stream, btn) {
+            document.querySelectorAll('.stream-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.stream-content').forEach(c => c.style.display = 'none');
+            document.getElementById(stream + 'Accordion').style.display = 'block';
+            
+            // New Heading Logic
+            const headingDiv = document.getElementById('courseHeading');
+            const streamName = stream.charAt(0).toUpperCase() + stream.slice(1);
+            headingDiv.querySelector('h2').innerHTML = `Stream <span style="color:var(--neon-blue)">${streamName}</span>`;
+            headingDiv.querySelector('p').innerText = `${streamName} subjects and their chapters`;
+            
+            closeAllDropdowns();
+        }
+
+        function toggleSubDropdown(element) {
+            const currentOptions = element.querySelector('.test-options');
+            const currentIcon = element.querySelector('.fa-chevron-down');
+            const currentTitle = element.querySelector('.chapter-title-box');
+            const isOpen = currentOptions.style.display === "block";
+
+            closeAllDropdowns();
+
+            if (!isOpen) {
+                currentOptions.style.display = "block";
+                setTimeout(() => { currentOptions.style.opacity = "1"; }, 10);
+                currentIcon.style.transform = "rotate(180deg)";
+                currentTitle.style.color = "var(--neon-blue)";
+                currentTitle.style.paddingLeft = "10px";
+            }
+        }
+
+        window.onload = () => {
+            renderAccordion('scienceAccordion', scienceData);
+            renderAccordion('commerceAccordion', commerceData);
+            renderAccordion('artsAccordion', artsData);
+            
+            const textElement = document.getElementById('typewriter');
+            const text = "MCQ Portal Excellence"; 
+            let index = 0;
+            function typeEffect() {
+                if (index < text.length) {
+                    textElement.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(typeEffect, 150);
+                }
+            }
+            typeEffect();
+
+            document.querySelectorAll('.accordion').forEach(acc => {
+                acc.addEventListener('hidden.bs.collapse', closeAllDropdowns);
+            });
+        };
+    </script>
+</body>
+</html>

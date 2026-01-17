@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Pro Dashboard | Class 12 Theory</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --neon-blue: #00d2ff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --bg-dark: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000; /* Pure Black Background strictly applied */
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Neon & Professional Styling */
+        .neon-text-blue {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.7);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03); /* Darker glass for black bg */
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-neon-blue {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-neon-blue:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+        }
+
+        /* Test Dashboard Layout */
+        .question-area {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #f0f0f0;
+        }
+
+        textarea.form-control {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            color: white !important;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+
+        textarea:focus {
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.4) !important;
+        }
+
+        /* Palette Styling */
+        .palette-btn {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.2s;
+        }
+
+        .palette-btn.active {
+            border: 2px solid var(--neon-blue);
+            transform: scale(1.1);
+        }
+
+        .bg-answered { background-color: #198754 !important; }
+        .bg-not-answered { background-color: #212529 !important; }
+
+        .timer-box {
+            border-left: 4px solid var(--neon-blue);
+            padding-left: 15px;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Solution Box Styling */
+        #solution-container {
+            border: 1px solid var(--neon-blue);
+            background: rgba(0, 210, 255, 0.05);
+            border-radius: 10px;
+            display: none;
+            margin-top: 15px;
+        }
+        .sol-img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-top: 10px;
+            border: 1px solid #ffffff33;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="instruction-screen" class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="glass-card p-5 text-center fade-in w-100" style="max-width: 700px;">
+            <h1 class="neon-text-blue mb-4">BOARD EXAM PORTAL</h1>
+            <h4 class="text-white mb-3">Class 12 Mathematics (Theory)</h4>
+            <div class="text-start mb-4 border-top border-secondary pt-3">
+                <p>● Total Questions: <strong>15</strong></p>
+                <p>● Time Duration: <strong>30 Minutes</strong></p>
+                <p>● Format: <strong>Theory/Subjective Steps</strong></p>
+                <p>● Auto-submit is enabled once the timer reaches 00:00.</p>
+            </div>
+            <button id="start-btn" class="btn btn-neon-blue btn-lg px-5">Start Examination</button>
+        </div>
+    </div>
+
+    <div id="test-dashboard" class="container-fluid d-none py-3 h-100">
+        <div class="row px-md-4">
+            <div class="col-12 d-flex justify-content-between align-items-center glass-card p-3 mb-4">
+                <div>
+                    <h5 class="mb-0 neon-text-blue">STUDENT: <span class="text-white">DEV GUPTA</span></h5>
+                    <small class="text-secondary">Course: BCA | Subject: Maths XII</small>
+                </div>
+                <div class="timer-box text-end">
+                    <div class="text-secondary small">TIME REMAINING</div>
+                    <h3 id="timer" class="mb-0 text-white font-monospace">30:00</h3>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="glass-card p-4 h-100 fade-in">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="text-info mb-0">Question <span id="q-num">1</span></h4>
+                        <span class="badge rounded-pill bg-primary px-3">4 Marks</span>
+                    </div>
+                    
+                    <div id="q-text" class="question-area mb-4 min-vh-25">
+                        </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">TYPE YOUR SOLUTION STEPS BELOW:</label>
+                        <textarea id="answer-box" class="form-control" rows="10" placeholder="E.g. Given that f(x)... Let u = sin(x)..."></textarea>
+                    </div>
+
+                    <div id="solution-container" class="p-3 fade-in">
+                        <h6 class="text-info">Model Solution:</h6>
+                        <div id="sol-text-content"></div>
+                        <img id="sol-image-content" src="" class="sol-img d-none" alt="Solution Image">
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button id="prev-btn" class="btn btn-outline-light px-4">Previous</button>
+                        <div>
+                            <button id="view-sol-btn" class="btn btn-info me-2 px-4">View Solution</button>
+                            <button id="submit-btn" class="btn btn-danger px-4">Submit Test</button>
+                        </div>
+                        <button id="next-btn" class="btn btn-outline-light px-4">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="text-center mb-4 neon-text-blue">Question Palette</h5>
+                    <div id="palette-grid" class="d-flex flex-wrap gap-2 justify-content-center">
+                        </div>
+                    
+                    <div class="mt-5 border-top border-secondary pt-3">
+                        <div class="d-flex justify-content-between small px-3">
+                            <span><span class="d-inline-block bg-answered rounded-circle me-1" style="width:12px; height:12px;"></span> Answered</span>
+                            <span><span class="d-inline-block bg-not-answered border rounded-circle me-1" style="width:12px; height:12px;"></span> Not Attempted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="container d-none vh-100 d-flex justify-content-center align-items-center">
+        <div class="glass-card p-5 text-center fade-in w-100" style="max-width: 800px;">
+            <h1 class="neon-text-blue mb-2">SCORECARD</h1>
+            <p class="text-secondary mb-5">Mathematics Theory Examination Results</p>
+            
+            <div class="row g-3 mb-5">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border border-secondary rounded">
+                        <div class="small text-secondary">Total</div>
+                        <div class="h3 mb-0">15</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border border-secondary rounded">
+                        <div class="small text-secondary">Attempted</div>
+                        <div id="res-attempted" class="h3 mb-0 text-info">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border border-secondary rounded">
+                        <div class="small text-secondary">Obtained</div>
+                        <div id="res-score" class="h3 mb-0 text-success">0</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 border border-secondary rounded">
+                        <div class="small text-secondary">Percentage</div>
+                        <div id="res-percent" class="h3 mb-0 text-warning">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-5 py-3 border-top border-bottom border-secondary">
+                <h5 class="text-secondary">Performance Review:</h5>
+                <h3 id="res-msg" class="text-white">Analyzing performance...</h3>
+            </div>
+
+            <button onclick="window.location.reload()" class="btn btn-neon-blue px-5 py-2">Re-attempt Test</button>
+        </div>
+    </div>
+
+    <script>
+        const questionBank = [
+            { q: "Evaluate the integral: ∫ (3x² + 4x + 5) dx from 1 to 2.", ansText: "Step 1: Integrate 3x² -> x³, 4x -> 2x², 5 -> 5x. Step 2: Apply limits [1 to 2].", ansImg: "image/name8.jpg" },
+            { q: "Prove that the function f(x) = x³ - 3x² + 3x - 100 is increasing in R.", ansText: "Find f'(x) = 3x² - 6x + 3. Show f'(x) = 3(x-1)² which is always >= 0.", ansImg: "" },
+            { q: "Find the general solution of the differential equation: dy/dx + y/x = x².", ansText: "Using Integrating Factor (IF) = e^∫(1/x)dx = x.", ansImg: "" },
+            { q: "If A = [[1, 2], [3, 4]], find A⁻¹ using adjoint method.", ansText: "Step 1: Find Det(A) = 4 - 6 = -2. Step 2: Find Adj(A).", ansImg: "image/name8.jpg" },
+            { q: "Find the shortest distance between lines r = (i+2j+k) + λ(i-j+k) and r = (2i-j-k) + μ(2i+j+2k).", ansText: "Use formula: d = |(a2-a1).(b1xb2)| / |b1xb2|", ansImg: "image/name8.jpg" },
+            { q: "Differentiate sin(x²) with respect to x using the first principle or chain rule.", ansText: "By chain rule: cos(x²) * d/dx(x²) = 2x cos(x²).", ansImg: "" },
+            { q: "Solve for x: tan⁻¹(2x) + tan⁻¹(3x) = π/4.", ansText: "Use tan⁻¹A + tan⁻¹B formula.", ansImg: "" },
+            { q: "Find the area bounded by the parabola y² = 4ax and its latus rectum.", ansText: "Integrate y = 2√(ax) from 0 to a.", ansImg: "" },
+            { q: "Prove that for any square matrix A, (A + A') is a symmetric matrix.", ansText: "Show that (A + A')' = A' + (A')' = A' + A.", ansImg: "image/name8.jpg" },
+            { q: "Find the value of 'k' if the lines (x-1)/-3 = (y-2)/2k = (z-3)/2 are perpendicular.", ansText: "Use a1a2 + b1b2 + c1c2 = 0.", ansImg: "image/name8.jpg" },
+            { q: "Evaluate: lim (x→0) (sin ax / sin bx).", ansText: "Apply (sin x / x) property. Result is a/b.", ansImg: "" },
+            { q: "A balloon which always remains spherical has a variable radius. Find the rate at which its volume is increasing with the radius when r = 10cm.", ansText: "V = 4/3 πr³. dV/dr = 4πr².", ansImg: "" },
+            { q: "Check the continuity of f(x) = |x| at x = 0.", ansText: "LHL = RHL = f(0) = 0.", ansImg: "" },
+            { q: "Using properties of determinants, prove that |[1, a, a²], [1, b, b²], [1, c, c²]| = (a-b)(b-c)(c-a).", ansText: "Use row operations R2-R1 and R3-R1.", ansImg: "" },
+            { q: "Find the probability of getting exactly 2 heads in 5 tosses of a fair coin.", ansText: "Use Binomial distribution: 5C2 * (1/2)^5.", ansImg: "image/name8.jpg" }
+        ];
+
+        let currentIdx = 0;
+        let answers = new Array(15).fill("");
+        let timerSeconds = 30 * 60;
+        let timerInterval;
+
+        document.getElementById('start-btn').addEventListener('click', () => {
+            document.getElementById('instruction-screen').classList.add('d-none');
+            document.getElementById('test-dashboard').classList.remove('d-none');
+            initTest();
+        });
+
+        function initTest() {
+            renderPalette();
+            loadQuestion(0);
+            startTimer();
+        }
+
+        function renderPalette() {
+            const container = document.getElementById('palette-grid');
+            container.innerHTML = "";
+            for (let i = 0; i < 15; i++) {
+                const btn = document.createElement('div');
+                btn.className = `palette-btn ${answers[i] ? 'bg-answered' : 'bg-not-answered'}`;
+                btn.id = `pal-${i}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                container.appendChild(btn);
+            }
+        }
+
+        function loadQuestion(idx) {
+            answers[currentIdx] = document.getElementById('answer-box').value;
+            updatePaletteUI(currentIdx);
+            document.getElementById('solution-container').style.display = 'none';
+
+            currentIdx = idx;
+            document.getElementById('q-num').innerText = idx + 1;
+            document.getElementById('q-text').innerText = questionBank[idx].q;
+            document.getElementById('answer-box').value = answers[idx];
+
+            document.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`pal-${idx}`).classList.add('active');
+        }
+
+        function updatePaletteUI(idx) {
+            const btn = document.getElementById(`pal-${idx}`);
+            if (answers[idx].trim() !== "") {
+                btn.classList.remove('bg-not-answered');
+                btn.classList.add('bg-answered');
+            } else {
+                btn.classList.add('bg-not-answered');
+                btn.classList.remove('bg-answered');
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                let m = Math.floor(timerSeconds / 60);
+                let s = timerSeconds % 60;
+                document.getElementById('timer').innerText = 
+                    `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit();
+                }
+            }, 1000);
+        }
+
+        document.getElementById('view-sol-btn').addEventListener('click', () => {
+            const solContainer = document.getElementById('solution-container');
+            const solText = document.getElementById('sol-text-content');
+            const solImg = document.getElementById('sol-image-content');
+            
+            if (solContainer.style.display === 'block') {
+                solContainer.style.display = 'none';
+            } else {
+                const currentData = questionBank[currentIdx];
+                solText.innerText = currentData.ansText || "No written explanation provided.";
+                
+                if(currentData.ansImg) {
+                    solImg.src = currentData.ansImg;
+                    solImg.classList.remove('d-none');
+                } else {
+                    solImg.classList.add('d-none');
+                }
+                
+                solContainer.style.display = 'block';
+            }
+        });
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentIdx < 14) loadQuestion(currentIdx + 1);
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentIdx > 0) loadQuestion(currentIdx - 1);
+        });
+
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            if (confirm("Do you want to submit your test?")) {
+                autoSubmit();
+            }
+        });
+
+        function autoSubmit() {
+            answers[currentIdx] = document.getElementById('answer-box').value;
+            clearInterval(timerInterval);
+            document.getElementById('test-dashboard').classList.add('d-none');
+            document.getElementById('result-screen').classList.remove('d-none');
+            showResults();
+        }
+
+        function showResults() {
+            const attempted = answers.filter(a => a.trim() !== "").length;
+            const score = attempted * 4;
+            const percent = ((score / 60) * 100).toFixed(1);
+            document.getElementById('res-attempted').innerText = attempted;
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-percent').innerText = percent + "%";
+            let msg = percent >= 80 ? "Excellent!" : (percent >= 50 ? "Good work." : "Work harder.");
+            document.getElementById('res-msg').innerText = msg;
+        }
+    </script>
+</body>
+</html>
